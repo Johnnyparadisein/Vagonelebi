@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ვაგონელები — ბუტიკ-რესტორანი ისანი, თბილისი</title>
+    <meta name="description" content="ვაგონელები — ბუტიკ-რესტორანი ისანში. ქართული სამზარეულო, სეზონური ინგრედიენტები, ადგილობრივი ღვინო. დაჯავშნა: +995 577 123 456" />
+    <link rel="icon" type="image/svg+xml" href="SVG/Black Logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        /* Restaurant color palette */
+        --burgundy: #6F1D2E;
+        --sand: #DEBF8E;
+        --rose: #F2C7C3;
+        --ink: #0B0B0B;
+        --white: #FFFFFF;
+        --cream: #FBF8F3;
+        --warm-gray: #8A7968;
+        --sage: #A5B4A6;
+        --gold: #D4AF37;
+
+        /* UI foundation */
+        --brand-bg: var(--cream);
+        --brand-surface: var(--white);
+        --brand-text: var(--ink);
+        --brand-muted: #68604A;
+        --brand-border: #E6DFD0;
+        --brand-accent: rgba(111, 29, 46, 0.08);
+        --primary: var(--burgundy);
+        --secondary: var(--sand);
+        --accent: var(--rose);
+        --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+        --shadow-lg: 0 16px 48px rgba(111, 29, 46, 0.15);
+        --gradient-primary: linear-gradient(135deg, var(--burgundy) 0%, #8B2635 100%);
+        --gradient-hero: linear-gradient(135deg, rgba(111,29,46,0.9) 0%, rgba(139,38,53,0.7) 100%);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
+        color: var(--brand-text);
+        background: var(--brand-bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      img { max-width: 100%; height: auto; display: block; }
+      .serif { font-family: "Playfair Display", Georgia, serif; }
+      .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+      .text-center { text-align: center; }
+
+      /* Enhanced Navigation */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--brand-border);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .navbar.scrolled {
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: var(--shadow-sm);
+      }
+      .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--brand-text);
+        text-decoration: none;
+        transition: transform 0.2s ease;
+      }
+      .nav-brand:hover {
+        transform: scale(1.02);
+      }
+      .nav-brand img {
+        height: 36px;
+        width: auto;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        list-style: none;
+      }
+      .nav-link {
+        display: block;
+        padding: 12px 20px;
+        color: var(--brand-text);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+        border-radius: 25px;
+        transition: all 0.2s ease;
+        position: relative;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        background: var(--brand-accent);
+        color: var(--primary);
+        transform: translateY(-1px);
+      }
+      .nav-cta {
+        margin-left: 20px;
+      }
+      .btn-reserve {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 12px 28px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+      .btn-reserve:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+      .nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--brand-text);
+      }
+      body { padding-top: 80px; }
+
+      /* Hero Section with Video */
+      .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 600px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--gradient-hero);
+        z-index: 2;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        color: white;
+        max-width: 800px;
+        padding: 0 20px;
+      }
+      .hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(3rem, 8vw, 5rem);
+        font-weight: 600;
+        margin-bottom: 24px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease-out;
+      }
+      .hero-subtitle {
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+        margin-bottom: 40px;
+        opacity: 0.95;
+        font-weight: 300;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease-out 0.2s both;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 1s ease-out 0.4s both;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 32px;
+        border-radius: 35px;
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+      .btn-primary {
+        background: white;
+        color: var(--primary);
+        box-shadow: 0 8px 32px rgba(255, 255, 255, 0.2);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(255, 255, 255, 0.3);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: white;
+        border-color: rgba(255, 255, 255, 0.8);
+      }
+      .btn-secondary:hover {
+        background: white;
+        color: var(--primary);
+        border-color: white;
+        transform: translateY(-3px);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Sections */
+      .section {
+        padding: 100px 0;
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 80px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 600;
+        margin-bottom: 24px;
+        color: var(--brand-text);
+      }
+      .section-subtitle {
+        font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+        color: var(--brand-muted);
+        line-height: 1.7;
+        font-weight: 300;
+      }
+
+      /* About Section */
+      .about {
+        background: white;
+      }
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        margin-top: 60px;
+      }
+      .feature-card {
+        background: var(--brand-bg);
+        padding: 50px 40px;
+        border-radius: 24px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid var(--brand-border);
+      }
+      .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+      }
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 30px;
+        background: var(--gradient-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        color: white;
+      }
+      .feature-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--brand-text);
+      }
+      .feature-desc {
+        color: var(--brand-muted);
+        line-height: 1.6;
+      }
+
+      /* Gallery Section */
+      .gallery {
+        background: var(--brand-accent);
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 60px;
+      }
+      .gallery-item {
+        position: relative;
+        aspect-ratio: 1;
+        border-radius: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .gallery-item:hover {
+        transform: scale(1.02);
+        box-shadow: var(--shadow-lg);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.3s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+      .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--gradient-hero);
+        opacity: 0;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 18px;
+      }
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+
+      /* Menu Preview */
+      .menu-preview {
+        background: white;
+      }
+      .menu-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 50px;
+        margin-top: 60px;
+      }
+      .menu-category {
+        background: var(--brand-bg);
+        padding: 40px;
+        border-radius: 24px;
+        border: 1px solid var(--brand-border);
+      }
+      .category-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 30px;
+        color: var(--primary);
+        text-align: center;
+      }
+      .menu-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--brand-border);
+      }
+      .menu-item:last-child {
+        border-bottom: none;
+      }
+      .item-info h4 {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--brand-text);
+      }
+      .item-desc {
+        color: var(--brand-muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .item-price {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 18px;
+        margin-left: 20px;
+      }
+
+      /* Contact Section */
+      .contact {
+        background: var(--brand-text);
+        color: white;
+      }
+      .contact .section-title,
+      .contact .section-subtitle {
+        color: white;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 50px;
+        margin-top: 60px;
+      }
+      .contact-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 24px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .contact-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 30px;
+        background: var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: var(--brand-text);
+      }
+      .contact-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: white;
+      }
+      .contact-info {
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+      .contact-btn {
+        background: var(--gold);
+        color: var(--brand-text);
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .contact-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--ink);
+        color: rgba(255, 255, 255, 0.8);
+        padding: 40px 0;
+        text-align: center;
+      }
+      .footer-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .footer-logo img {
+        height: 32px;
+        filter: invert(1);
+      }
+      .footer-links {
+        display: flex;
+        gap: 30px;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .footer-links a:hover {
+        color: var(--gold);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-menu {
+          position: fixed;
+          top: 80px;
+          left: 0;
+          right: 0;
+          background: rgba(255, 255, 255, 0.98);
+          backdrop-filter: blur(20px);
+          flex-direction: column;
+          padding: 20px;
+          gap: 0;
+          transform: translateY(-100vh);
+          transition: transform 0.3s ease;
+          border-bottom: 1px solid var(--brand-border);
+        }
+        .nav-menu.active {
+          transform: translateY(0);
+        }
+        .nav-toggle {
+          display: block;
+        }
+        .nav-cta {
+          margin-left: 0;
+          margin-top: 20px;
+        }
+        .hero {
+          height: 80vh;
+          min-height: 500px;
+        }
+        .hero-actions {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btn {
+          width: 250px;
+          justify-content: center;
+        }
+        .features-grid,
+        .gallery-grid,
+        .menu-categories,
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .section {
+          padding: 80px 0;
+        }
+        .section-header {
+          margin-bottom: 60px;
+        }
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+        }
+        .footer-links {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 16px;
+        }
+        .feature-card,
+        .menu-category,
+        .contact-card {
+          padding: 30px 20px;
+        }
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#home" class="nav-brand">
+          <img src="SVG/Black Logo.svg" alt="ვაგონელები">
+          <span>ვაგონელები</span>
+        </a>
+        
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active">მთავარი</a></li>
+          <li><a href="#about" class="nav-link">ჩვენს შესახებ</a></li>
+          <li><a href="#gallery" class="nav-link">გალერეა</a></li>
+          <li><a href="#menu" class="nav-link">მენიუ</a></li>
+          <li><a href="#contact" class="nav-link">კონტაქტი</a></li>
+          <li><a href="brandbook.html" class="nav-link">ბრენდბუქი</a></li>
+          <li class="nav-cta">
+            <a href="#contact" class="btn-reserve">დაჯავშნა</a>
+          </li>
+        </ul>
+        
+        <button class="nav-toggle" id="navToggle">☰</button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="assets/y0iHlyBo.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">ვაგონელები</h1>
+        <p class="hero-subtitle">ქართული კულინარიული ტრადიციების თანამედროვე ინტერპრეტაცია თბილისის გულში</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">მაგიდის დაჯავშნა</a>
+          <a href="#menu" class="btn btn-secondary">მენიუს ნახვა</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">ჩვენი ისტორია</h2>
+          <p class="section-subtitle">ვაგონელები დაარსდა 2020 წელს, მიზნით შეექმნა სივრცე, სადაც ქართული კულინარიული ტრადიციები შეხვდება თანამედროვე გასტრონომიულ ინოვაციებს. ჩვენ ვართ განსაკუთრებული ადგილი, სადაც ყოველი კერძი არის ხელოვნების ნაწარმოები.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3 class="feature-title">სეზონური ინგრედიენტები</h3>
+            <p class="feature-desc">ყოვелდღე ვიყენებთ მხოლოდ ახალ, სეზონურ პროდუქტებს ადგილობრივი ფერმერებისგან. ჩვენი მენიუ იცვლება სეზონების მიხედვით.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🍷</div>
+            <h3 class="feature-title">ქართული ღვინო</h3>
+            <p class="feature-desc">ჩვენი ღვინის რჩეული კოლექცია მოიცავს საუკეთესო ქართულ ღვინოებს კახეთის რეგიონიდან, 8000 წლის ისტორიით.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👨‍🍳</div>
+            <h3 class="feature-title">ავტორული მენიუ</h3>
+            <p class="feature-desc">ჩვენი შეფ-მზარეული ქმნის უნიკალურ კერძებს, რომლებიც აღწერს ქართული სამზარეულოს სულს თანამედროვე ხედვით.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section gallery">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">გალერეა</h2>
+          <p class="section-subtitle">იხილეთ ჩვენი რესტორნის ატმოსფერო, კერძები და განსაკუთრებული მომენტები</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="assets/_3Cdlpsn.jpg" alt="ვაგონელების ინტერიერი">
+            <div class="gallery-overlay">რესტორნის ინტერიერი</div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/4u2D5rSZ.jpg" alt="ქართული კერძები">
+            <div class="gallery-overlay">ქართული კერძები</div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/4zeQcE5R.jpg" alt="ღვინის კოლექცია">
+            <div class="gallery-overlay">ღვინის კოლექცია</div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/6JJJHCYp.jpg" alt="შეფის სპეციალური">
+            <div class="gallery-overlay">შეფის სპეციალური</div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/74N0opYK.jpg" alt="ღია ვერანდა">
+            <div class="gallery-overlay">ღია ვერანდა</div>
+          </div>
+          <div class="gallery-item">
+            <img src="assets/b_m6CtS1.jpg" alt="კულინარიული ხელოვნება">
+            <div class="gallery-overlay">კულინარიული ხელოვნება</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Preview -->
+    <section id="menu" class="section menu-preview">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">ჩვენი მენიუ</h2>
+          <p class="section-subtitle">ყოველი კერძი შექმნილია სიყვარულით და ყურადღებით დეტალებზე</p>
+        </div>
+        <div class="menu-categories">
+          <div class="menu-category">
+            <h3 class="category-title">მთავარი კერძები</h3>
+            <div class="menu-item">
+              <div class="item-info">
+                <h4>აჭარული ხაჭაპური ავტორული მიწოდებით</h4>
+                <p class="item-desc">ტრადიციული რეცეპტით, კარაქითა და ქართული ყველით</p>
+              </div>
+              <span class="item-price">₾25</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h4>შაშლიკი თოვლისფერი ხორცით</h4>
+                <p class="item-desc">მწვადი ღუმელში, სპეციალური მარინადით</p>
+              </div>
+              <span class="item-price">₾45</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h4>ხარჩოს სუპი ავტორული სტილით</h4>
+                <p class="item-desc">ხორცით და ქართული სუნელებით</p>
+              </div>
+              <span class="item-price">₾18</span>
+            </div>
+          </div>
+          <div class="menu-category">
+            <h3 class="category-title">ღვინო & სასმელები</h3>
+            <div class="menu-item">
+              <div class="item-info">
+                <h4>რქაწითელი</h4>
+                <p class="item-desc">მშრალი თეთრი ღვინო კახეთიდან</p>
+              </div>
+              <span class="item-price">₾35/ღ</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h4>საფერავი</h4>
+                <p class="item-desc">მშრალი წითელი ღვინო, ქვევრის</p>
+              </div>
+              <span class="item-price">₾40/ღ</span>
+            </div>
+            <div class="menu-item">
+              <div class="item-info">
+                <h4>ლაგიძის წყალი</h4>
+                <p class="item-desc">ტრადიციული ქართული ლემონათი</p>
+              </div>
+              <span class="item-price">₾5</span>
+            </div>
+          </div>
+        </div>
+        <div class="text-center" style="margin-top: 50px;">
+          <a href="#contact" class="btn btn-primary">სრული მენიუ და დაჯავშნა</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">დაჯავშნა & კონტაქტი</h2>
+          <p class="section-subtitle">მოგვწერეთ ან დაგვირეკეთ - ჩვენ მზად ვართ თქვენი მისაღებად</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <h3 class="contact-title">ტელეფონით დაჯავშნა</h3>
+            <p class="contact-info">
+              დარეკეთ ცხელ ხაზზე დაჯავშნისთვის<br>
+              ყოველდღე 10:00-22:00
+            </p>
+            <a href="tel:+995577123456" class="contact-btn">+995 577 123 456</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h3 class="contact-title">მისვლა</h3>
+            <p class="contact-info">
+              ისანი, თბილისი<br>
+              უფასო პარკინგი ხელმისაწვდომია<br>
+              ორშ-კვი: 12:00-23:00<br>
+              შაბ-კვი: 11:00-24:00
+            </p>
+            <a href="#" class="contact-btn">რუკაზე ნახვა</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3 class="contact-title">ელ-ფოსტით</h3>
+            <p class="contact-info">
+              მოგვწერეთ დაჯავშნის ან<br>
+              სხვა კითხვებისთვის<br>
+              პასუხს მოვნანთ 24 საათში
+            </p>
+            <a href="mailto:reservation@vagonelebi.ge" class="contact-btn">reservation@vagonelebi.ge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <a href="#home" class="footer-logo">
+            <img src="SVG/Black Logo.svg" alt="ვაგონელები">
+            <span>ვაგონელები</span>
+          </a>
+          <div class="footer-links">
+            <a href="#about">ჩვენს შესახებ</a>
+            <a href="#menu">მენიუ</a>
+            <a href="#contact">კონტაქტი</a>
+            <a href="brandbook.html">ბრენდბუქი</a>
+          </div>
+          <div>
+            <p>© <span id="year"></span> ვაგონელები. ყველა უფლება დაცულია.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+      
+      // Navigation functionality
+      const navbar = document.querySelector('.navbar');
+      const navToggle = document.getElementById('navToggle');
+      const navMenu = document.getElementById('navMenu');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+      
+      // Mobile menu toggle
+      navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        navToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+      });
+      
+      // Close mobile menu on link click
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+          navToggle.textContent = '☰';
+        });
+      });
+      
+      // Active nav link
+      function updateActiveLink() {
+        const sections = document.querySelectorAll('section[id]');
+        const scrollPos = window.scrollY + 100;
+        
+        sections.forEach(section => {
+          const top = section.offsetTop;
+          const bottom = top + section.offsetHeight;
+          const id = section.getAttribute('id');
+          const link = document.querySelector(`.nav-link[href="#${id}"]`);
+          
+          if (scrollPos >= top && scrollPos <= bottom) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            if (link) link.classList.add('active');
+          }
+        });
+      }
+      
+      window.addEventListener('scroll', updateActiveLink);
+      
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+      
+      // Intersection Observer for animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+      
+      // Observe elements for animation
+      document.querySelectorAll('.feature-card, .gallery-item, .menu-category, .contact-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease';
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

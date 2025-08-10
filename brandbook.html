@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ვაგონელები — ბრენდბუქი</title>
+    <meta name="description" content="ვაგონელები — ბრენდბუქი: ლოგო, ფერები, ტიპოგრაფია, ორნამენტი და გამოყენების წესები." />
+    <link rel="icon" type="image/svg+xml" href="SVG/Black Logo.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        /* Sophisticated boutique palette */
+        --burgundy: #6F1D2E;
+        --sand: #DEBF8E;
+        --rose: #F2C7C3;
+        --ink: #0B0B0B;
+        --white: #FFFFFF;
+        --cream: #FBF8F3;
+        --warm-gray: #8A7968;
+
+        /* Elegant UI foundation */
+        --brand-bg: var(--cream);
+        --brand-surface: var(--white);
+        --brand-card: var(--white);
+        --brand-text: var(--ink);
+        --brand-muted: #68604A;
+        --brand-border: #E6DFD0;
+        --brand-accent: rgba(111, 29, 46, 0.08);
+        --primary: var(--burgundy);
+        --secondary: var(--sand);
+        --accent: var(--rose);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+        --shadow-lg: 0 8px 32px rgba(111, 29, 46, 0.12);
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "Noto Sans Georgian", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        color: var(--brand-text);
+        background: var(--brand-bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      a { color: var(--primary); text-decoration: none; transition: all 0.2s ease; }
+      a:hover { opacity: 0.8; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+      .serif { font-family: "Playfair Display", Georgia, serif; }
+
+      /* Navigation */
+      .nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+        backdrop-filter: saturate(140%) blur(12px);
+        background: rgba(255, 255, 255, 0.9);
+        border-bottom: 1px solid var(--brand-border);
+        transition: all 0.3s ease;
+      }
+      .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+      .nav .brand { display: flex; gap: 12px; align-items: center; font-weight: 700; }
+      .nav .brand img { height: 32px; width: auto; }
+      .nav .brand-text { font-size: 18px; font-weight: 700; }
+      .chip { 
+        display: inline-flex; 
+        align-items: center; 
+        padding: 8px 16px; 
+        border: 1px solid var(--brand-border); 
+        border-radius: 24px; 
+        background: #fff; 
+        color: var(--primary); 
+        font-size: 14px; 
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+      .chip:hover { background: var(--brand-accent); }
+      body { padding-top: 80px; }
+
+      /* Sections */
+      section {
+        padding: 80px 0;
+        border-bottom: 1px solid var(--brand-border);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--brand-text);
+      }
+      .section-subtitle {
+        font-size: 1.2rem;
+        color: var(--brand-muted);
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+      h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 600;
+        margin-bottom: 24px;
+        color: var(--brand-text);
+      }
+      h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--brand-text);
+      }
+
+      .grid {
+        display: grid;
+        gap: 32px;
+      }
+      .grid.cols-5 {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+      .grid.cols-3 {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      .grid.cols-2 {
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      }
+
+      .card {
+        background: var(--brand-card);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--brand-border);
+        transition: all 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .label {
+        display: inline-block;
+        font-size: 14px;
+        color: var(--brand-muted);
+        margin-bottom: 16px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .tile {
+        border: 2px dashed var(--brand-border);
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        min-height: 160px;
+        background: #FFF9F1;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+      }
+      .tile:hover {
+        border-color: var(--primary);
+        background: var(--brand-accent);
+      }
+      .tile img {
+        max-width: 60%;
+        height: auto;
+        transition: all 0.3s ease;
+      }
+      .tile:hover img {
+        transform: scale(1.05);
+      }
+      .tile.light { background: #ffffff; }
+      .tile.dark { background: #0a0c10; }
+      .tile.sand { background: var(--sand); }
+      .tile.dark img.white { filter: invert(1) brightness(2) contrast(1.2); }
+
+      .color-swatch {
+        text-align: center;
+      }
+      .color-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 16px;
+        border: 3px solid var(--brand-border);
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .color-circle:hover {
+        transform: scale(1.1);
+        box-shadow: var(--shadow-lg);
+      }
+      .color-name {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--brand-text);
+      }
+      .color-hex {
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        color: var(--brand-muted);
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+      }
+      .color-hex:hover {
+        background: var(--brand-accent);
+        color: var(--primary);
+      }
+
+      .usage-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 32px;
+      }
+      .usage-do {
+        padding: 24px;
+        border: 2px solid #22c55e;
+        border-radius: 16px;
+        background: rgba(34, 197, 94, 0.05);
+      }
+      .usage-dont {
+        padding: 24px;
+        border: 2px solid #ef4444;
+        border-radius: 16px;
+        background: rgba(239, 68, 68, 0.05);
+      }
+      .usage-flag {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 16px;
+        text-transform: uppercase;
+      }
+      .flag-do {
+        background: #22c55e;
+        color: white;
+      }
+      .flag-dont {
+        background: #ef4444;
+        color: white;
+      }
+
+      .download-section {
+        background: var(--brand-accent);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        margin-top: 40px;
+      }
+      .download-grid {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+      .download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        background: var(--primary);
+        color: white;
+        border-radius: 30px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-sm);
+      }
+      .download-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        opacity: 1;
+      }
+      .download-btn.secondary {
+        background: var(--secondary);
+        color: var(--brand-text);
+      }
+
+      /* Typography showcase */
+      .type-sample {
+        border-left: 4px solid var(--primary);
+        padding-left: 24px;
+        margin: 24px 0;
+      }
+      .type-sample h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--brand-text);
+      }
+      .type-sample h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: var(--brand-text);
+      }
+      .type-sample h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--brand-text);
+      }
+      .type-sample p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: var(--brand-muted);
+        margin-bottom: 8px;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .grid.cols-5,
+        .grid.cols-3,
+        .grid.cols-2 {
+          grid-template-columns: 1fr;
+        }
+        .usage-grid {
+          grid-template-columns: 1fr;
+        }
+        .download-grid {
+          flex-direction: column;
+        }
+        section {
+          padding: 60px 0;
+        }
+        .card {
+          padding: 24px;
+        }
+      }
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 16px;
+        }
+        .tile {
+          min-height: 120px;
+        }
+      }
+
+      footer {
+        background: var(--brand-text);
+        color: var(--brand-bg);
+        padding: 40px 0;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <div class="brand">
+          <img src="SVG/Black Logo.svg" alt="ვაგონელები" />
+          <span class="brand-text">ვაგონელები — ბრენდბუქი</span>
+        </div>
+        <div>
+          <a class="chip" href="index.html">← საიტზე დაბრუნება</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="intro">
+        <div class="section-header">
+          <h1 class="section-title serif">ვაგონელები ბრენდბუქი</h1>
+          <p class="section-subtitle">ეს დოკუმენტი შეიცავს ყველა საჭირო ინფორმაციას ვაგონელების ბრენდის სწორი გამოყენებისთვის — ლოგო, ფერები, ტიპოგრაფია და დიზაინის პრინციპები.</p>
+        </div>
+      </section>
+
+      <section id="logo">
+        <h2>ლოგოს გამოყენება</h2>
+        <p style="color: var(--brand-muted); margin-bottom: 40px;">ვაგონელების ლოგო არის ჩვენი ბრენდის ძირითადი ელემენტი. გამოიყენეთ მხოლოდ ოფიციალური ფაილები და შეინარჩუნეთ მისი ინტეგრალობა.</p>
+        
+        <h3>ლოგოს ვარიანტები</h3>
+        <div class="grid cols-3">
+          <div class="card">
+            <span class="label">მუქი ლოგო თეთრ ფონზე</span>
+            <div class="tile light">
+              <img src="SVG/Black Logo.svg" alt="შავი ლოგო" />
+            </div>
+            <p style="color: var(--brand-muted); font-size: 14px;">მინ. სიმაღლე: 32px<br/>რეკომენდებული: 48px+</p>
+          </div>
+          <div class="card">
+            <span class="label">მუქი ლოგო ქვიშისფერ ფონზე</span>
+            <div class="tile sand">
+              <img src="SVG/Black Logo.svg" alt="ლოგო ქვიშისფერ ფონზე" />
+            </div>
+            <p style="color: var(--brand-muted); font-size: 14px;">შუალედური ტონებისთვის<br/>იდეალური შეფუთვებისთვის</p>
+          </div>
+          <div class="card">
+            <span class="label">თეთრი ლოგო მუქ ფონზე</span>
+            <div class="tile dark">
+              <img src="SVG/White Logo.svg" alt="თეთრი ლოგო" style="filter: none;" />
+            </div>
+            <p style="color: var(--brand-muted); font-size: 14px;">მუქ ფონებისთვის<br/>მაღალი კონტრასტი</p>
+          </div>
+        </div>
+
+        <div class="usage-grid">
+          <div class="usage-do">
+            <span class="usage-flag flag-do">სწორი გამოყენება</span>
+            <div class="tile light" style="border: none; margin-bottom: 16px;">
+              <img src="SVG/Black Logo.svg" alt="სწორი გამოყენება" />
+            </div>
+            <ul style="color: var(--brand-text); padding-left: 20px;">
+              <li>გამოიყენეთ ოფიციალური SVG ფაილები</li>
+              <li>შეინარჩუნეთ ორიგინალური პროპორციები</li>
+              <li>დატოვეთ საკმარისი თავისუფალი სივრცე</li>
+            </ul>
+          </div>
+          <div class="usage-dont">
+            <span class="usage-flag flag-dont">არასწორი გამოყენება</span>
+            <div class="tile light" style="border: none; margin-bottom: 16px;">
+              <img src="SVG/Black Logo.svg" alt="არასწორი გამოყენება" style="transform: scaleX(1.5);" />
+            </div>
+            <ul style="color: var(--brand-text); padding-left: 20px;">
+              <li>არ გაწელოთ ან გაკუმშოთ</li>
+              <li>არ შეცვალოთ ფერები</li>
+              <li>არ დაამატოთ ეფექტები ან ჩრდილები</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="download-section">
+          <h3 style="color: var(--primary); margin-bottom: 16px;">ლოგოს ფაილების გადმოწერა</h3>
+          <p style="color: var(--brand-muted); margin-bottom: 24px;">ყველა ლოგო ხელმისაწვდომია მაღალი ხარისხის SVG ფორმატში</p>
+          <div class="download-grid">
+            <a href="SVG/Black Logo.svg" download class="download-btn">
+              📥 შავი ლოგო (SVG)
+            </a>
+            <a href="SVG/White Logo.svg" download class="download-btn secondary">
+              📥 თეთრი ლოგო (SVG)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="color">
+        <h2>ფერთა პალიტრა</h2>
+        <p style="color: var(--brand-muted); margin-bottom: 40px;">ვაგონელების ფერთა პალიტრა ასახავს ჩვენს ბუტიკ რესტორნის ღონიერებას — თბილი, მიმზიდველი და ელეგანტური.</p>
+        
+        <div class="grid cols-5">
+          <div class="card color-swatch">
+            <div class="color-circle" style="background: var(--burgundy);"></div>
+            <div class="color-name">ბურგუნდი</div>
+            <div class="color-hex" data-color="#6F1D2E">#6F1D2E</div>
+            <p style="color: var(--brand-muted); font-size: 14px; margin-top: 8px;">ძირითადი ფერი</p>
+          </div>
+          <div class="card color-swatch">
+            <div class="color-circle" style="background: var(--sand);"></div>
+            <div class="color-name">ქვიშისფერი</div>
+            <div class="color-hex" data-color="#DEBF8E">#DEBF8E</div>
+            <p style="color: var(--brand-muted); font-size: 14px; margin-top: 8px;">მეორადი ფერი</p>
+          </div>
+          <div class="card color-swatch">
+            <div class="color-circle" style="background: var(--rose);"></div>
+            <div class="color-name">ვარდისფერი</div>
+            <div class="color-hex" data-color="#F2C7C3">#F2C7C3</div>
+            <p style="color: var(--brand-muted); font-size: 14px; margin-top: 8px;">აქცენტი</p>
+          </div>
+          <div class="card color-swatch">
+            <div class="color-circle" style="background: var(--ink);"></div>
+            <div class="color-name">შავი</div>
+            <div class="color-hex" data-color="#0B0B0B">#0B0B0B</div>
+            <p style="color: var(--brand-muted); font-size: 14px; margin-top: 8px;">ტექსტი</p>
+          </div>
+          <div class="card color-swatch">
+            <div class="color-circle" style="background: var(--white); border-color: var(--brand-border);"></div>
+            <div class="color-name">თეთრი</div>
+            <div class="color-hex" data-color="#FFFFFF">#FFFFFF</div>
+            <p style="color: var(--brand-muted); font-size: 14px; margin-top: 8px;">ფონი</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="typography">
+        <h2>ტიპოგრაფია</h2>
+        <p style="color: var(--brand-muted); margin-bottom: 40px;">ჩვენი ტიპოგრაფიული სისტემა აერთიანებს ელეგანტურობას და წაკითხვადობას.</p>
+        
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Playfair Display</h3>
+            <p style="color: var(--brand-muted); margin-bottom: 24px;">ძირითადი სათაურებისთვის</p>
+            <div class="type-sample">
+              <h1>ვაგონელები</h1>
+              <h2>მთავარი სათაური</h2>
+              <p style="font-family: 'Playfair Display', serif; font-weight: 400;">ელეგანტური და კლასიკური</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Noto Sans Georgian</h3>
+            <p style="color: var(--brand-muted); margin-bottom: 24px;">ტექსტისა და UI-სთვის</p>
+            <div class="type-sample">
+              <h3>ქვესათაურები</h3>
+              <p>ღია და კომფორტული წაკითხვისთვის. იდეალურია ტექსტის, ღილაკებისა და მენიუს ელემენტებისთვის.</p>
+              <p style="font-size: 14px;">პატარა ტექსტი და დეტალები</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="applications">
+        <h2>გამოყენების სფეროები</h2>
+        <p style="color: var(--brand-muted); margin-bottom: 40px;">ვაგონელების ბრენდის ელემენტები გამოიყენება მენიუდან ციფრულ პლატფორმებამდე.</p>
+        
+        <div class="grid cols-3">
+          <div class="card">
+            <span class="label">დიზიტალური მედია</span>
+            <div class="tile">
+              <img src="SVG/Black Logo.svg" alt="ციფრული მედია" />
+            </div>
+            <p style="color: var(--brand-muted);">ვებსაიტები, სოციალური მედია, ციფრული რეკლამა</p>
+          </div>
+          <div class="card">
+            <span class="label">ბეჭდური მასალები</span>
+            <div class="tile sand">
+              <img src="SVG/Black Logo.svg" alt="ბეჭდური მასალები" />
+            </div>
+            <p style="color: var(--brand-muted);">მენიუ, ბუკლეტები, ბიზნეს ბარათები</p>
+          </div>
+          <div class="card">
+            <span class="label">შეფუთვა</span>
+            <div class="tile" style="background: var(--rose);">
+              <img src="SVG/Black Logo.svg" alt="შეფუთვა" />
+            </div>
+            <p style="color: var(--brand-muted);">ღვინის ლეიბლები, საკვების შეფუთვა</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>© <span id="year"></span> ვაგონელები — ბრენდბუქი. ყველა უფლება დაცულია.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+      
+      // Color hex copy functionality
+      document.querySelectorAll('.color-hex').forEach(hex => {
+        hex.addEventListener('click', async () => {
+          const color = hex.getAttribute('data-color');
+          try {
+            await navigator.clipboard.writeText(color);
+            const original = hex.textContent;
+            hex.textContent = 'კოპირებული!';
+            hex.style.background = 'var(--primary)';
+            hex.style.color = 'white';
+            setTimeout(() => {
+              hex.textContent = original;
+              hex.style.background = '';
+              hex.style.color = '';
+            }, 1000);
+          } catch (e) {
+            console.warn('Clipboard not available');
+          }
+        });
+      });
+      
+      // Smooth scroll for navigation
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
